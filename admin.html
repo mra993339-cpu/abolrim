@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة صاحب المحل - ABOLRIM</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma}
+body{background:#000;color:#fff;padding:15px}
+.top{text-align:center;color:#d4af37;padding:10px;border-bottom:2px solid #d4af37}
+.card{background:#111;padding:15px;border-radius:10px;margin:10px 0;border:1px solid #333}
+.card b{color:#d4af37}
+.btn{width:100%;background:#d4af37;padding:14px;border:none;border-radius:10px;font-weight:bold;margin-top:8px;cursor:pointer}
+.btn-red{background:#c00;color:#fff;padding:10px;border:none;border-radius:8px;width:100%;margin-top:10px;cursor:pointer}
+.btn-dark{background:#222;color:#d4af37;border:1px solid #d4af37;padding:10px;border:none;border-radius:8px;width:100%;margin-top:10px;cursor:pointer}
+.btn-sound{background:#1a3a1a;color:#7CFC00;border:1px solid #7CFC00;padding:10px;border:none;border-radius:8px;width:100%;margin-top:10px;font-weight:bold;cursor:pointer}
+.btn-sound.muted{background:#2a1a1a;color:#ff7777;border-color:#ff7777}
+.btn-test{background:#222;color:#fff;border:1px solid #666;padding:9px;border-radius:8px;width:100%;margin-top:6px;cursor:pointer}
+input{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:1px solid #444;background:#222;color:#fff;font-size:16px}
+.lock-box{max-width:380px;margin:50px auto;background:#111;padding:20px;border-radius:12px;border:2px solid #d4af37;text-align:center}
+.err{color:#ff5555;margin-top:8px;font-size:14px;min-height:20px}
+</style>
+</head>
+<body>
+
+<div id="lockScreen" class="lock-box">
+  <h2 style="color:#d4af37;margin-bottom:8px">دخول صاحب المحل</h2>
+  <p style="color:#aaa;font-size:14px">أدخل كلمة السر لعرض الحجوزات</p>
+  <input type="password" id="passInput" placeholder="كلمة السر" onkeydown="if(event.key==='Enter') checkPass()">
+  <button class="btn" onclick="checkPass()">دخول</button>
+  <div id="errMsg" class="err"></div>
+</div>
+
+<div id="adminPanel" style="display:none">
+  <div class="top">
+    <h1>ABOLRIM BARBER</h1>
+    <p>صفحة صاحب المحل - الحجوزات تجي هون فقط</p>
+    <p>📞 0983197999</p>
+  </div>
+
+  <button id="soundBtn" class="btn-sound" onclick="toggleSound()">🔔 التنبيه الصوتي: مفعّل</button>
+  <button class="btn-test" onclick="forceTestBeep()">🔊 تجربة الصوت الآن</button>
+
+  <h2 style="margin:15px 0">الحجوزات اليوم: <span id="count">0</span></h2>
+  <div id="list"></div>
+  <button class="btn-red" onclick="clearAll()">مسح كل الحجوزات - انتهى الدوام</button>
+  <button class="btn-dark" onclick="logout()">قفل اللوحة (تسجيل خروج)</button>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script>
+const ADMIN_PASS = "1234";
+
+const firebaseConfig={apiKey:"AIzaSyD37qncQdPDE7SE0mPpCFJWcmeYMX5PBwxo",authDomain:"abolrim-new.firebaseapp.com",databaseURL:"https://abolrim-new-default-rtdb.firebaseio.com",projectId:"abolrim-new",storageBucket:"abolrim-new.firebasestorage.app",messagingSenderId:"694418478272",appId:"1:694418478272:web:1133c4ab5ff6eebb9c925"};
+firebase.initializeApp(firebaseConfig);
+const db=firebase.database();
+
+let allKeys=[];
+let started=false;
+let soundEnabled=true;
+let initialLoaded=false;
+let audioCtx=null;
+
+function ensureAudioContext(){
+  if(!audioCtx){
+    const AC=window.AudioContext || window.webkitAudioContext;
+    if(AC) audioCtx=new AC();
+  }
+  if(audioCtx && audioCtx.state==='suspended'){
+    return audioCtx.resume();
+  }
+  return Promise.resolve();
+}
+
+function playBeep(ignoreMute=false){
+  if(!soundEnabled && !ignoreMute) return;
+  ensureAudioContext().then(()=>{
+    try{
+      if(!audioCtx) return;
+      const now=audioCtx.currentTime;
+      const notes=[880, 1174.66];
+      notes.forEach((freq, idx)=>{
+        const osc=audioCtx.createOscillator();
+        const gain=audioCtx.createGain();
+        osc.type='triangle';
+        osc.frequency.setValueAtTime(freq, now + idx*0.18);
+        gain.gain.setValueAtTime(0.01, now + idx*0.18);
+        gain.gain.exponentialRampToValueAtTime(0.35, now + idx*0.18 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx*0.18 + 0.16);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx*0.18);
+        osc.stop(now + idx*0.18 + 0.17);
+      });
+    }catch(e){}
+  });
+}
+
+function forceTestBeep(){
+  playBeep(true);
+}
+
+function toggleSound(){
+  soundEnabled=!soundEnabled;
+  const btn=document.getElementById('soundBtn');
+  if(soundEnabled){
+    btn.classList.remove('muted');
+    btn.innerText='🔔 التنبيه الصوتي: مفعّل';
+    playBeep(true);
+  }else{
+    btn.classList.add('muted');
+    btn.innerText='🔕 التنبيه الصوتي: متوقف';
+  }
+}
+
+function unlockUI(){
+  ensureAudioContext();
+  document.getElementById('lockScreen').style.display='none';
+  document.getElementById('adminPanel').style.display='block';
+  if(!started){
+    started=true;
+    load();
+  }
+}
+
+function checkPass(){
+  const val=document.getElementById('passInput').value;
+  if(val===ADMIN_PASS){
+    sessionStorage.setItem('abolrim_auth','1');
+    document.getElementById('errMsg').innerText='';
+    unlockUI();
+  } else {
+    document.getElementById('errMsg').innerText='كلمة السر غير صحيحة';
+  }
+}
+
+function logout(){
+  sessionStorage.removeItem('abolrim_auth');
+  document.getElementById('passInput').value='';
+  document.getElementById('adminPanel').style.display='none';
+  document.getElementById('lockScreen').style.display='block';
+}
+
+function load(){
+  db.ref('bookings').once('value', ()=>{
+    initialLoaded=true;
+  });
+
+  db.ref('bookings').on('child_added', snap=>{
+    if(initialLoaded){
+      const v=snap.val();
+      if(v && !v.done){
+        playBeep(false);
+      }
+    }
+  });
+
+  db.ref('bookings').on('value', snap=>{
+    let bookings=[]; allKeys=[];
+    snap.forEach(c=>{let v=c.val(); if(!v.done){bookings.push(v); allKeys.push(c.key);}});
+    document.getElementById('count').innerText=bookings.length;
+    let html='';
+    bookings.forEach((bk,i)=>{
+      html+='<div class="card"><b>'+bk.name+'</b> - '+bk.service+'<br>⏰ '+bk.time+'<br><button class="btn" onclick="doneByKey(\''+allKeys[i]+'\')">✅ تم - خلص</button></div>';
+    });
+    if(bookings.length==0) html='<p style="text-align:center;color:#aaa;margin-top:20px">لا يوجد حجوزات بعد</p>';
+    document.getElementById('list').innerHTML=html;
+  });
+}
+
+function doneByKey(key){db.ref('bookings/'+key).update({done:true});}
+
+function clearAll(){
+  if(confirm('هل أنت متأكد من مسح جميع الحجوزات؟')){
+    db.ref('bookings').remove();
+  }
+}
+
+if(sessionStorage.getItem('abolrim_auth')==='1'){
+  unlockUI();
+}
+</script>
+</body>
+</html>
