@@ -1,0 +1,15 @@
+{
+  "name": "ABOLRIM Admin",
+  "short_name": "ABOLRIM",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "start_url": "admin.html",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
