@@ -80,8 +80,8 @@ input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none
 <select id="service"><option>شعر - 500</option><option>دقن - 300</option><option>شعر + دقن - 600</option><option>حلاقة أطفال حتى عمر 12 - 300</option><option>تسبيل شعر</option><option>كيرلي للشعر</option><option>عناية بالبشرة</option></select>
 <div class="slots" id="slots"></div>
 <button class="btn btn-gold" onclick="book()">✅ تأكيد الحجز</button>
-<button class="btn btn-red" onclick="cancelBooking()">❌ إلغاء الحجز</button>
-<p style="font-size:12px;color:#aaa;text-align:center;margin-top:10px">اذا ما اجيت خلال نص ساعة من حجزك، حجزك بيطير لحالو.</p>
+<button class="btn btn-red" onclick="cancelBooking()">❌ إلغاء الحجز - للزبون</button>
+<p style="font-size:12px;color:#aaa;text-align:center;margin-top:10px">اذا ما اجيت خلال نص ساعة من حجزك، حجزك بيطير لحالو. واذا خلصت نص ساعة حجزك، بيروح لحالو.</p>
 <p id="msg" style="text-align:center;color:#7CFC00;margin-top:10px"></p>
 <p style="text-align:center;margin-top:10px">📸 انستا: <a href="https://instagram.com/abolrim_barber" style="color:#d4af37">@abolrim_barber</a></p>
 </div>
@@ -116,12 +116,37 @@ function showStrongAlert(b){ document.getElementById("newAlert").style.display="
 function stopAlert(){document.getElementById("newAlert").style.display="none"; if(alertTimer)clearInterval(alertTimer); document.title="ABOLRIM BARBER";}
 function enableNotify(){if("Notification" in window){Notification.requestPermission().then(p=>{alert(p==="granted"?"تم، الإشعار شغال ✅":"ما انقبل، بس الصوت والاهتزاز بيضلو شغالين")});} playLoud(); alert("جربت الصوت؟ هيك رح يدق وقت يحجز حدا");}
 async function book(){ let name=document.getElementById("name").value.trim(); let service=document.getElementById("service").value; let barber=selectedBarber; let date=getToday(); if(!name||!selectedSlot){alert("اكتب اسمك واختار ساعة");return;} let all=await fetchBookings(); for(let b of all){if(b.barber==barber && b.date==date && b.slot==selectedSlot){alert("هاي الساعة محجوزة عند "+barber); genSlots(); return;}} let {error}=await sb.from("bookings").insert([{name,phone:"",service,barber,date,slot:selectedSlot}]); if(error){alert("خطأ: "+error.message);return;} document.getElementById("msg").textContent="تم حجزك بنجاح ✅ يا "+name+" عند "+barber+" الساعة "+selectedSlot; genSlots(); }
-async function cancelBooking(){ let name=document.getElementById("name").value.trim(); if(!name){alert("اكتب اسمك مشان نلغي حجزك");return;} let {data}=await sb.from("bookings").select("id").eq("name",name); if(!data||!data.length){alert("ما لقينا حجز بهاد الاسم");return;} await sb.from("bookings").delete().eq("name",name); alert("تم إلغاء حجزك ✅"); genSlots(); }
-function showAdmin(){document.getElementById("homeView").style.display="none";document.getElementById("adminView").style.display="block"; loadAdmin();}
+// الزبون يلغي حجزو قبل ما يجي دورو
+async function cancelBooking(){ let name=document.getElementById("name").value.trim(); if(!name){alert("اكتب اسمك مشان نلغي حجزك");return;} if(!confirm("متأكد بدك تلغي حجزك يا "+name+" ؟")) return; let {data}=await sb.from("bookings").select("id").eq("name",name); if(!data||!data.length){alert("ما لقينا حجز بهاد الاسم");return;} await sb.from("bookings").delete().eq("name",name); alert("تم إلغاء حجزك ✅"); document.getElementById("msg").textContent="تم إلغاء حجزك ✅"; genSlots(); }
+function showAdmin(){document.getElementById("homeView").style.display="none";document.getElementById("adminView").style.display="block";}
 function backHome(){document.getElementById("adminView").style.display="none";document.getElementById("homeView").style.display="block";}
-async function loadAdmin(){ if(document.getElementById("adminPass").value!=="1234"){alert("كلمة السر غلط");return;} if("Notification" in window && Notification.permission==="default"){Notification.requestPermission();} let all=await fetchBookings(); lastCount=all.length; let html=""; for(let b of all){html+=`<div class="bookItem">👤 ${b.name}<br>💈 ${b.barber} | ${b.service} | 🕐 ${b.slot} | 📅 ${b.date}<br><button onclick="delBooking(${b.id})">حذف / إلغاء</button></div>`;} document.getElementById("bookingsList").innerHTML=html||"ما في حجوزات"; }
-async function delBooking(id){ await sb.from("bookings").delete().eq("id",id); loadAdmin(); genSlots(); }
-setInterval(async ()=>{ let all=await fetchBookings(); if(all.length>lastCount && lastCount>0){ let nb=all[all.length-1]; showStrongAlert(nb); if(document.getElementById("adminView").style.display==="block"){loadAdmin();} } lastCount=all.length; },3000);
+async function loadAdmin(){ if(document.getElementById("adminPass").value!=="1234"){alert("كلمة السر غلط");return;} if("Notification" in window && Notification.permission==="default"){Notification.requestPermission();} let all=await fetchBookings(); lastCount=all.length; let html=""; for(let b of all){html+=`<div class="bookItem">👤 ${b.name}<br>💈 ${b.barber} | ${b.service} | 🕐 ${b.slot} | 📅 ${b.date}<br><button onclick="delBooking(${b.id})" style="padding:8px 14px;margin-top:6px;border:none;border-radius:8px;background:#c0392b;color:#fff;font-weight:bold">❌ حذف / إلغاء الحجز - للأدمن</button></div>`;} document.getElementById("bookingsList").innerHTML=html||"ما في حجوزات"; }
+// الأدمن يلغي أي طلب
+async function delBooking(id){ if(!confirm("متأكد بدك تلغي هاد الحجز؟")) return; await sb.from("bookings").delete().eq("id",id); alert("تم إلغاء الحجز ✅"); loadAdmin(); genSlots(); }
+// مسح الحجز تلقائياً بعد ما تخلص نص ساعتو
+async function cleanOld(){
+let all=await fetchBookings();
+let now=new Date();
+let today=getToday();
+for(let b of all){
+let isOld=false;
+if(b.date < today) isOld=true;
+if(b.date==today){
+let parts=b.slot.split(" - ");
+let slotEnd=parts[1]||"";
+let m=slotEnd.match(/(\d+):(\d+)/);
+if(m){
+let hh=parseInt(m[1]); let mm=parseInt(m[2]);
+if(slotEnd.includes("ليلاً") && hh!=12) hh+=12;
+if(slotEnd.includes("صباحاً") && hh==12) hh=0;
+let endTime=new Date(); endTime.setHours(hh,mm,0,0);
+if(now > endTime) isOld=true;
+}
+}
+if(isOld){ await sb.from("bookings").delete().eq("id",b.id); }
+}
+}
+setInterval(async ()=>{ await cleanOld(); let all=await fetchBookings(); if(all.length>lastCount && lastCount>0){ let nb=all[all.length-1]; showStrongAlert(nb); if(document.getElementById("adminView").style.display==="block"){ if(document.getElementById("adminPass").value==="1234") loadAdmin(); } } lastCount=all.length; },3000);
 genSlots(); fetchBookings().then(a=>lastCount=a.length);
 </script>
 </body>
