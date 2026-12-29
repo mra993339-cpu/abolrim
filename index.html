@@ -40,40 +40,18 @@ input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none
 <div id="newAlert">🔔 حجز جديد وصل! 🔔<br><span id="alertText"></span><br><button onclick="stopAlert()" style="padding:10px 20px;margin-top:8px;border:none;border-radius:10px;font-weight:bold">تم، شفتو ✅</button></div>
 <div class="topbar"><button onclick="showAdmin()">دخول الأدمن ⚙️</button><b>ABOLRIM BARBER</b></div>
 <div id="homeView">
-<div class="hero">
-<img src="poster.jpg">
-<div class="overlay">
-<h1>ABOLRIM BARBER SHOP</h1>
-<p class="addr">📍 حلب - الفرقان - مقابل السكن الجامعي الوحدة 16 - جانب حلويات مردوم<br>📍 مقابل مكتبة لاروز | 🕐 من 8:30 صباحاً حتى 1 ليلاً</p>
-</div>
-</div>
-<div class="gallery">
-<img src="1000228223.jpg">
-<img src="1000228224.jpg">
-<img src="1000228225.jpg">
-<img src="1000228226.jpg">
-</div>
+<div class="hero"><img src="poster.jpg"><div class="overlay"><h1>ABOLRIM BARBER SHOP</h1><p class="addr">📍 حلب - الفرقان - مقابل السكن الجامعي الوحدة 16 - جانب حلويات مردوم<br>📍 مقابل مكتبة لاروز | 🕐 من 8:30 صباحاً حتى 1 ليلاً</p></div></div>
+<div class="gallery"><img src="1000228223.jpg"><img src="1000228224.jpg"><img src="1000228225.jpg"><img src="1000228226.jpg"></div>
 <p style="text-align:center;color:#aaa">🔥 ABOLRIM BARBER - من هون تبدأ الأناقة</p>
-<div class="card">
-<h2 style="text-align:center;color:#d4af37">💈 اختار حلاقك المفضل</h2>
-<p style="text-align:center;color:#aaa;font-size:13px;margin-top:6px">كبس على حلاقك مشان تحجز عندو</p>
+<div class="card"><h2 style="text-align:center;color:#d4af37">💈 اختار حلاقك المفضل</h2><p style="text-align:center;color:#aaa;font-size:13px;margin-top:6px">كبس على حلاقك مشان تحجز عندو</p>
 <div class="barberCard sel" data-barber="إبوالريم" onclick="selectBarber(this)"><b>💈 إبوالريم</b><br><b style="color:#d4af37">0983197999</b></div>
 <div class="barberCard" data-barber="كرسي 1" onclick="selectBarber(this)"><b>💈 كرسي 1</b></div>
 <div class="barberCard" data-barber="كرسي 2" onclick="selectBarber(this)"><b>💈 كرسي 2</b></div>
 <div class="barberCard" data-barber="كرسي 3" onclick="selectBarber(this)"><b>💈 كرسي 3</b></div>
 </div>
-<div class="card">
-<h2 style="text-align:center;color:#d4af37">💰 الأسعار</h2>
-<div class="row"><span>شعر</span><b>500</b></div>
-<div class="row"><span>دقن</span><b>300</b></div>
-<div class="row"><span>شعر + دقن</span><b>600</b></div>
-<div class="row"><span>حلاقة أطفال حتى عمر 12</span><b>300</b></div>
-<div class="row"><span>تسبيل شعر</span><b>سعر غير محدد</b></div>
-<div class="row"><span>كيرلي للشعر</span><b>سعر غير محدد</b></div>
-<div class="row"><span>عناية بالبشرة</span><b>سعر غير محدد</b></div>
-</div>
-<div class="card">
-<h2 style="text-align:center;color:#d4af37">🕐 احجز ساعتك</h2>
+<div class="card"><h2 style="text-align:center;color:#d4af37">💰 الأسعار</h2>
+<div class="row"><span>شعر</span><b>500</b></div><div class="row"><span>دقن</span><b>300</b></div><div class="row"><span>شعر + دقن</span><b>600</b></div><div class="row"><span>حلاقة أطفال حتى عمر 12</span><b>300</b></div><div class="row"><span>تسبيل شعر</span><b>سعر غير محدد</b></div><div class="row"><span>كيرلي للشعر</span><b>سعر غير محدد</b></div><div class="row"><span>عناية بالبشرة</span><b>سعر غير محدد</b></div></div>
+<div class="card"><h2 style="text-align:center;color:#d4af37">🕐 احجز ساعتك</h2>
 <input id="name" placeholder="اكتب اسمك مثلاً: عمر">
 <label style="font-size:13px;color:#aaa">نوع القصة:</label>
 <select id="service"><option>شعر - 500</option><option>دقن - 300</option><option>شعر + دقن - 600</option><option>حلاقة أطفال حتى عمر 12 - 300</option><option>تسبيل شعر</option><option>كيرلي للشعر</option><option>عناية بالبشرة</option></select>
@@ -83,67 +61,36 @@ input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none
 <p style="font-size:12px;color:#aaa;text-align:center;margin-top:10px">اذا ما اجيت خلال نص ساعة من حجزك، حجزك بيطير لحالو.</p>
 <p id="msg" style="text-align:center;color:#7CFC00;margin-top:10px"></p>
 <p style="text-align:center;margin-top:10px">📸 انستا: <a href="https://instagram.com/abolrim_barber" style="color:#d4af37">@abolrim_barber</a></p>
-</div>
-</div>
-<div id="adminView">
-<div class="card">
-<h2>صفحة الأدمن - الحجوزات</h2>
+</div></div>
+<div id="adminView"><div class="card"><h2>صفحة الأدمن - الحجوزات</h2>
 <input id="adminPass" type="password" placeholder="كلمة السر">
 <button class="btn btn-gold" onclick="loadAdmin()">دخول</button>
-<button class="btn btn-red" onclick="clearOldBookings()">🧹 مسح كل الحجوزات القديمة</button>
+<button class="btn btn-red" onclick="clearOldBookings()">🧹 مسح كل الحجوزات القديمة من الشاشة</button>
 <div id="bookingsList"></div>
 <button class="btn" onclick="backHome()">⬅️ رجوع للموقع</button>
-</div>
-</div>
+</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const sb = window.supabase.createClient("https://utthmxsfzzbuvjqyasnw.supabase.co","sb_publishable_HIZlNVrYXfOJknZVFvBucw_PLJNToq7");
-let selectedSlot="";
-let selectedBarber="إبوالريم";
-let lastCount=0;
-let alertTimer=null;
-let cache=[];
-async function fetchBookings(){ try{ let {data,error}=await sb.from("bookings").select("*").order("id",{ascending:true}); if(error) throw error; cache=data||[]; return cache; }catch(e){ return cache; } }
+let selectedSlot=""; let selectedBarber="إبوالريم"; let lastCount=0; let cache=[];
+function getDeleted(){ try{return JSON.parse(localStorage.getItem("deletedIds")||"[]")}catch(e){return []} }
+function addDeleted(id){ let a=getDeleted(); if(!a.includes(id)) a.push(id); localStorage.setItem("deletedIds",JSON.stringify(a)); }
+async function fetchBookings(){ try{ let {data,error}=await sb.from("bookings").select("*").order("id",{ascending:true}); if(error) throw error; let del=getDeleted(); let filtered=(data||[]).filter(b=>!del.includes(b.id)); cache=filtered; return filtered; }catch(e){ return cache; } }
 function getToday(){let d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function fmt(h,m){let ap=h>=12?"ليلاً":"صباحاً"; let hh=h>12?h-12:h; if(hh==0)hh=12; return hh+":"+(m==0?"00":m)+" "+ap;}
 function selectBarber(el){document.querySelectorAll(".barberCard").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");selectedBarber=el.getAttribute("data-barber");genSlots();}
 async function genSlots(){ let barber=selectedBarber; let date=getToday(); let all=await fetchBookings(); let booked=new Set(); for(let b of all){if(b.barber==barber && b.date==date){booked.add(b.slot)}} let html=""; let totalMin=8*60+30; let endMin=25*60; for(let t=totalMin; t<endMin; t+=30){ let h1=Math.floor(t/60)%24, m1=t%60; let h2=Math.floor((t+30)/60)%24, m2=(t+30)%60; let label=fmt(h1,m1)+" - "+fmt(h2,m2); if(booked.has(label)){html+=`<div class="slot booked">${label}<br><small>❌ محجوزة</small></div>`;} else{html+=`<div class="slot" data-t="${label}" onclick="selectSlot(this)">${label}<br><small>✅ متاحة</small></div>`;} } document.getElementById("slots").innerHTML=html; selectedSlot=""; }
 function selectSlot(el){if(el.classList.contains("booked"))return; document.querySelectorAll(".slot").forEach(x=>x.classList.remove("sel")); el.classList.add("sel"); selectedSlot=el.getAttribute("data-t");}
-// الصوت انشال نهائياً - ما عاد في منبه مزعج
-function playLoud(){}
 function showStrongAlert(b){ document.getElementById("newAlert").style.display="block"; document.getElementById("alertText").textContent=b.name+" - عند "+b.barber+" - "+b.slot+" - "+b.service; document.title="🔔 حجز جديد! "+b.name; }
 function stopAlert(){document.getElementById("newAlert").style.display="none"; document.title="ABOLRIM BARBER";}
-function enableNotify(){}
 async function book(){ let name=document.getElementById("name").value.trim(); let service=document.getElementById("service").value; let barber=selectedBarber; let date=getToday(); if(!name||!selectedSlot){alert("اكتب اسمك واختار ساعة");return;} let all=await fetchBookings(); for(let b of all){if(b.barber==barber && b.date==date && b.slot==selectedSlot){alert("هاي الساعة محجوزة عند "+barber); genSlots(); return;}} let {error}=await sb.from("bookings").insert([{name,phone:"",service,barber,date,slot:selectedSlot}]); if(error){alert("خطأ: "+error.message);return;} document.getElementById("msg").textContent="تم حجزك بنجاح ✅ يا "+name+" عند "+barber+" الساعة "+selectedSlot; genSlots(); }
-async function cancelBooking(){ let name=document.getElementById("name").value.trim(); if(!name){alert("اكتب اسمك مشان نلغي حجزك");return;} let {data}=await sb.from("bookings").select("id").eq("name",name); if(!data||!data.length){alert("ما لقينا حجز بهاد الاسم");return;} await sb.from("bookings").delete().eq("name",name); alert("تم إلغاء حجزك ✅"); document.getElementById("msg").textContent="تم إلغاء حجزك ✅"; genSlots(); }
+async function cancelBooking(){ let name=document.getElementById("name").value.trim(); if(!name){alert("اكتب اسمك مشان نلغي حجزك");return;} let all=await fetchBookings(); let mine=all.filter(b=>b.name==name); if(!mine.length){alert("ما لقينا حجز بهاد الاسم");return;} for(let b of mine){ addDeleted(b.id); try{await sb.from("bookings").delete().eq("id",b.id);}catch(e){} } alert("تم إلغاء حجزك ✅"); document.getElementById("msg").textContent="تم إلغاء حجزك ✅"; genSlots(); }
 function showAdmin(){document.getElementById("homeView").style.display="none";document.getElementById("adminView").style.display="block";}
 function backHome(){document.getElementById("adminView").style.display="none";document.getElementById("homeView").style.display="block";}
 async function loadAdmin(){ if(document.getElementById("adminPass").value!=="1234"){alert("كلمة السر غلط");return;} let all=await fetchBookings(); lastCount=all.length; let html=""; for(let b of all){html+=`<div class="bookItem">👤 ${b.name}<br>💈 ${b.barber} | ${b.service} | 🕐 ${b.slot} | 📅 ${b.date}<br><button type="button" onclick="delBooking(${b.id})" style="padding:10px 16px;margin-top:8px;border:none;border-radius:8px;background:#c0392b;color:#fff;font-weight:bold;width:100%">❌ حذف / إلغاء هاد الحجز</button></div>`;} document.getElementById("bookingsList").innerHTML=html||"ما في حجوزات"; }
-// الأدمن يلغي أي طلب - بدون تأكيد مشان يكبس دغري
-async function delBooking(id){ await sb.from("bookings").delete().eq("id",id); alert("تم إلغاء الحجز ✅"); loadAdmin(); genSlots(); }
-// زر مسح الحجوزات القديمة كلها
-async function clearOldBookings(){ if(document.getElementById("adminPass").value!=="1234"){alert("اكتب كلمة السر أولاً");return;} let all=await fetchBookings(); let today=getToday(); let count=0; for(let b of all){ if(b.date < today){ await sb.from("bookings").delete().eq("id",b.id); count++; } } alert("تم مسح "+count+" حجوزات قديمة ✅"); loadAdmin(); genSlots(); }
-async function cleanOld(){
-let all=await fetchBookings();
-let now=new Date(); let today=getToday();
-for(let b of all){
-let isOld=false;
-if(b.date < today) isOld=true;
-if(b.date==today){
-let slotEnd=b.slot.split(" - ")[1]||"";
-let m=slotEnd.match(/(\d+):(\d+)/);
-if(m){
-let hh=parseInt(m[1]); let mm=parseInt(m[2]);
-if(slotEnd.includes("ليلاً") && hh!=12) hh+=12;
-if(slotEnd.includes("صباحاً") && hh==12) hh=0;
-let endTime=new Date(); endTime.setHours(hh,mm,0,0);
-if(now > endTime) isOld=true;
-}
-}
-if(isOld){ await sb.from("bookings").delete().eq("id",b.id); }
-}
-}
-setInterval(async ()=>{ await cleanOld(); let all=await fetchBookings(); if(all.length>lastCount && lastCount>0){ let nb=all[all.length-1]; showStrongAlert(nb); if(document.getElementById("adminView").style.display==="block"){ if(document.getElementById("adminPass").value==="1234") loadAdmin(); } } lastCount=all.length; },3000);
+async function delBooking(id){ addDeleted(id); try{await sb.from("bookings").delete().eq("id",id);}catch(e){} alert("تم إلغاء الحجز ✅ وراح من الشاشة"); loadAdmin(); genSlots(); }
+async function clearOldBookings(){ if(document.getElementById("adminPass").value!=="1234"){alert("اكتب كلمة السر أولاً");return;} let all=await fetchBookings(); let today=getToday(); for(let b of all){ if(b.date < today){ addDeleted(b.id); } } alert("تم مسح الحجوزات القديمة من الشاشة ✅"); loadAdmin(); genSlots(); }
+setInterval(async ()=>{ let all=await fetchBookings(); if(all.length>lastCount && lastCount>0){ let nb=all[all.length-1]; showStrongAlert(nb); if(document.getElementById("adminView").style.display==="block"){ if(document.getElementById("adminPass").value==="1234") loadAdmin(); } } lastCount=all.length; },3000);
 genSlots(); fetchBookings().then(a=>lastCount=a.length);
 </script>
 </body>
