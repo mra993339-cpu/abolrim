@@ -44,10 +44,10 @@ input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none
 <div class="gallery"><img src="1000228223.jpg"><img src="1000228224.jpg"><img src="1000228225.jpg"><img src="1000228226.jpg"></div>
 <p style="text-align:center;color:#aaa">🔥 ABOLRIM BARBER - من هون تبدأ الأناقة</p>
 <div class="card"><h2 style="text-align:center;color:#d4af37">💈 اختار حلاقك المفضل</h2><p style="text-align:center;color:#aaa;font-size:13px;margin-top:6px">كبس على حلاقك مشان تحجز عندو</p>
-<div class="barberCard sel" data-barber="ابوالريم 1" onclick="selectBarber(this)"><b>💈 ابوالريم 1</b><br><b style="color:#d4af37">0983197999</b></div>
-<div class="barberCard" data-barber="كرسي 2" onclick="selectBarber(this)"><b>💈 كرسي 2</b></div>
-<div class="barberCard" data-barber="كرسي 3" onclick="selectBarber(this)"><b>💈 كرسي 3</b></div>
-<div class="barberCard" data-barber="كرسي 4" onclick="selectBarber(this)"><b>💈 كرسي 4</b></div>
+<div class="barberCard sel" data-barber="ابوالريم رقم 1" onclick="selectBarber(this)"><b>💈 ابوالريم رقم 1</b><br><b style="color:#d4af37">0983197999</b></div>
+<div class="barberCard" data-barber="كرسي رقم 2" onclick="selectBarber(this)"><b>💈 كرسي رقم 2</b></div>
+<div class="barberCard" data-barber="كرسي رقم 3" onclick="selectBarber(this)"><b>💈 كرسي رقم 3</b></div>
+<div class="barberCard" data-barber="كرسي رقم 4" onclick="selectBarber(this)"><b>💈 كرسي رقم 4</b></div>
 </div>
 <div class="card"><h2 style="text-align:center;color:#d4af37">💰 الأسعار</h2>
 <div class="row"><span>شعر</span><b>500</b></div><div class="row"><span>دقن</span><b>300</b></div><div class="row"><span>شعر + دقن</span><b>600</b></div><div class="row"><span>حلاقة أطفال حتى عمر 12</span><b>300</b></div><div class="row"><span>تسبيل شعر</span><b>سعر غير محدد</b></div><div class="row"><span>كيرلي للشعر</span><b>سعر غير محدد</b></div><div class="row"><span>عناية بالبشرة</span><b>سعر غير محدد</b></div></div>
@@ -72,7 +72,7 @@ input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const sb = window.supabase.createClient("https://utthmxsfzzbuvjqyasnw.supabase.co","sb_publishable_HIZlNVrYXfOJknZVFvBucw_PLJNToq7");
-let selectedSlot=""; let selectedBarber="ابوالريم 1"; let lastCount=0; let cache=[];
+let selectedSlot=""; let selectedBarber="ابوالريم رقم 1"; let lastCount=0; let cache=[];
 function getDeleted(){ try{return JSON.parse(localStorage.getItem("deletedIds")||"[]")}catch(e){return []} }
 function addDeleted(id){ let a=getDeleted(); if(!a.includes(id)) a.push(id); localStorage.setItem("deletedIds",JSON.stringify(a)); }
 async function fetchBookings(){ try{ let {data,error}=await sb.from("bookings").select("*").order("id",{ascending:true}); if(error) throw error; let del=getDeleted(); let filtered=(data||[]).filter(b=>!del.includes(b.id)); cache=filtered; return filtered; }catch(e){ return cache; } }
